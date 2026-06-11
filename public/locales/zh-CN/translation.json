@@ -1,0 +1,229 @@
+{
+  "common": {
+    "overview": "概览",
+    "management": "管理",
+    "dashboard": "仪表板",
+    "skills": "技能包",
+    "documents": "文档",
+    "fileManagement": "文件管理",
+    "apiKeys": "API 密钥",
+    "systemSettings": "系统设置",
+    "importSkills": "导入技能",
+    "login": "登录",
+    "register": "注册",
+    "logout": "登出",
+    "theme": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "search": "搜索",
+    "actions": "操作",
+    "cancel": "取消",
+    "confirm": "确认",
+    "save": "保存",
+    "delete": "删除",
+    "download": "下载",
+    "upload": "上传",
+    "preview": "预览",
+    "history": "历史",
+    "sync": "同步",
+    "refresh": "刷新",
+    "selectAll": "全选",
+    "bulkDelete": "批量删除",
+    "bulkDownload": "批量下载",
+    "notes": "备注",
+    "size": "大小",
+    "modified": "修改时间",
+    "filename": "文件名",
+    "type": "类型",
+    "status": "状态",
+    "backHome": "返回首页",
+    "profile": "个人资料",
+    "checkingLoginStatus": "正在检查登录状态..."
+  },
+  "profile": {
+    "title": "用户资料",
+    "loading": "加载中...",
+    "basicInfo": "基本资料",
+    "username": "用户名",
+    "email": "邮箱",
+    "updateProfile": "更新资料",
+    "updating": "更新中...",
+    "profileUpdated": "资料更新成功",
+    "updateFailed": "更新失败",
+    "changePassword": "修改密码",
+    "currentPassword": "当前密码",
+    "newPassword": "新密码",
+    "confirmNewPassword": "确认新密码",
+    "changePasswordBtn": "修改密码",
+    "changing": "修改中...",
+    "passwordChanged": "密码修改成功",
+    "changeFailed": "修改失败",
+    "passwordMismatch": "两次输入的密码不一致",
+    "networkError": "网络错误，请重试"
+  },
+  "reset": {
+    "title": "重置密码",
+    "emailLabel": "邮箱地址",
+    "emailPlaceholder": "请输入您的邮箱",
+    "sendLink": "发送重置链接",
+    "sending": "发送中...",
+    "linkSent": "重置链接已发送至您的邮箱",
+    "requestFailed": "请求失败",
+    "newPassword": "新密码",
+    "newPasswordPlaceholder": "请输入新密码",
+    "confirmPassword": "确认密码",
+    "confirmPasswordPlaceholder": "请再次输入新密码",
+    "resetPassword": "重置密码",
+    "resetting": "重置中...",
+    "resetSuccess": "密码重置成功，正在跳转...",
+    "resetFailed": "重置失败",
+    "backToLogin": "返回登录"
+  },
+  "dashboard": {
+    "title": "仪表板",
+    "stats": {
+      "totalSkills": "技能包总数",
+      "activeKeys": "活跃API密钥",
+      "totalFiles": "文件总数",
+      "storageUsed": "存储使用量"
+    }
+  },
+  "skills": {
+    "title": "技能包管理",
+    "list": {
+      "name": "名称",
+      "version": "版本",
+      "description": "描述",
+      "author": "作者",
+      "tags": "标签",
+      "size": "大小",
+      "createdAt": "创建时间",
+      "actions": "操作"
+    },
+    "upload": {
+      "title": "上传技能包",
+      "selectFile": "选择ZIP文件",
+      "dragDrop": "拖放ZIP文件到此处",
+      "orClick": "或点击选择文件",
+      "fromUrl": "从URL导入",
+      "urlPlaceholder": "https://example.com/skill.zip",
+      "uploadSuccess": "技能包上传成功",
+      "uploadError": "上传失败: {{error}}",
+      "validation": {
+        "noSkillMd": "技能包必须包含 SKILL.md 文件",
+        "invalidVersion": "版本格式无效",
+        "fileTooLarge": "文件过大，最大支持50MB"
+      }
+    }
+  },
+  "documents": {
+    "title": "文档管理",
+    "editor": {
+      "markdown": "Markdown编辑",
+      "preview": "预览",
+      "export": "导出为Markdown文件",
+      "history": "版本历史",
+      "save": "保存",
+      "delete": "删除文档"
+    }
+  },
+  "ftp": {
+    "title": "文件管理",
+    "toolbar": {
+      "upload": "上传",
+      "search": "搜索文件",
+      "sync": "同步远程文件",
+      "refresh": "刷新"
+    },
+    "list": {
+      "filename": "文件名",
+      "size": "大小",
+      "modified": "修改时间",
+      "actions": "操作",
+      "empty": "当前目录为空",
+      "loading": "加载中..."
+    },
+    "bulk": {
+      "selected": "{{count}} 个已选",
+      "download": "批量下载 {{count}}",
+      "delete": "批量删除 {{count}}"
+    }
+  },
+  "apiKeys": {
+    "title": "API 密钥管理",
+    "list": {
+      "key": "密钥",
+      "description": "描述",
+      "permissions": "权限",
+      "active": "状态",
+      "usageCount": "使用次数",
+      "createdAt": "创建时间",
+      "actions": "操作"
+    },
+    "create": {
+      "title": "创建 API 密钥",
+      "description": "描述",
+      "permissions": "权限",
+      "read": "读取",
+      "write": "写入",
+      "delete": "删除",
+      "admin": "管理员",
+      "createSuccess": "API密钥创建成功",
+      "apiKeyCopied": "API密钥已复制到剪贴板"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "登录到 SkillHub",
+      "username": "用户名",
+      "password": "密码",
+      "rememberMe": "记住我",
+      "loginButton": "登录",
+      "forgotPassword": "忘记密码?",
+      "noAccount": "没有账户? 立即注册",
+      "loginSuccess": "登录成功",
+      "loginFailed": "登录失败: {{error}}",
+      "invalidCredentials": "用户名或密码错误"
+    },
+    "register": {
+      "title": "创建新账户",
+      "username": "用户名",
+      "email": "邮箱",
+      "password": "密码",
+      "confirmPassword": "确认密码",
+      "registerButton": "注册",
+      "haveAccount": "已有账户? 立即登录",
+      "registerSuccess": "注册成功，请登录",
+      "registerFailed": "注册失败: {{error}}",
+      "passwordMismatch": "密码不匹配",
+      "weakPassword": "密码至少6位"
+    }
+  },
+  "errors": {
+    "auth": {
+      "invalidKey": "无效的API密钥",
+      "insufficientPermissions": "权限不足",
+      "sessionExpired": "会话已过期，请重新登录"
+    },
+    "validation": {
+      "required": "{{field}} 是必需的",
+      "invalidFormat": "{{field}} 格式无效"
+    },
+    "file": {
+      "uploadFailed": "文件上传失败",
+      "notFound": "文件不存在",
+      "tooLarge": "文件过大"
+    },
+    "general": {
+      "serverError": "服务器内部错误",
+      "networkError": "网络错误，请重试",
+      "notFound": "请求的资源不存在"
+    }
+  },
+  "notifications": {
+    "success": "成功",
+    "error": "错误",
+    "warning": "警告",
+    "info": "信息"
+  }
+}

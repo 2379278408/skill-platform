@@ -1,0 +1,42 @@
+邮件服务未配置，密码重置将仅在控制台输出令牌
+数据库初始化成功
+技能平台服务已启动
+访问地址: http://localhost:3000
+登录页面: http://localhost:3000/login
+API文档: http://localhost:3000/api/v1
+::ffff:127.0.0.1 - - [13/May/2026:03:29:34 +0000] "GET /health HTTP/1.1" 200 126 "-" "curl/7.88.1"
+[32minfo[39m: [object Object] {"timestamp":"2026-05-13T03:29:43.708Z"}
+::ffff:127.0.0.1 - - [13/May/2026:03:29:43 +0000] "POST /api/v1/ftp/upload HTTP/1.1" 200 145 "-" "curl/7.88.1"
+上传技能包错误: SqliteError: NOT NULL constraint failed: uploads.file_hash
+    at SkillService.processUpload (/workspace/skill-platform/src/services/skillService.js:158:16)
+    at SkillController.uploadSkill (/workspace/skill-platform/src/controllers/skillController.js:135:46)
+    at Layer.handle [as handle_request] (/workspace/skill-platform/node_modules/express/lib/router/layer.js:95:5)
+    at next (/workspace/skill-platform/node_modules/express/lib/router/route.js:149:13)
+    at done (/workspace/skill-platform/node_modules/multer/lib/make-middleware.js:47:7)
+    at indicateDone (/workspace/skill-platform/node_modules/multer/lib/make-middleware.js:51:68)
+    at /workspace/skill-platform/node_modules/multer/lib/make-middleware.js:157:11
+    at WriteStream.<anonymous> (/workspace/skill-platform/node_modules/multer/storage/disk.js:43:9)
+    at WriteStream.emit (node:events:531:35)
+    at finish (node:internal/streams/writable:955:10) {
+  code: 'SQLITE_CONSTRAINT_NOTNULL'
+}
+[32minfo[39m: [object Object] {"timestamp":"2026-05-13T03:29:58.362Z"}
+::ffff:127.0.0.1 - - [13/May/2026:03:29:58 +0000] "POST /api/v1/upload HTTP/1.1" 500 107 "-" "curl/7.88.1"
+::ffff:127.0.0.1 - - [13/May/2026:05:47:29 +0000] "GET /api/v1/skills HTTP/1.1" 200 74 "-" "curl/7.88.1"
+[32minfo[39m: [object Object] {"timestamp":"2026-05-13T05:47:33.839Z"}
+::ffff:127.0.0.1 - - [13/May/2026:05:47:33 +0000] "POST /api/v1/ftp/upload HTTP/1.1" 200 145 "-" "curl/7.88.1"
+上传技能包错误: SqliteError: NOT NULL constraint failed: uploads.file_hash
+    at SkillService.processUpload (/workspace/skill-platform/src/services/skillService.js:158:16)
+    at SkillController.uploadSkill (/workspace/skill-platform/src/controllers/skillController.js:135:46)
+    at Layer.handle [as handle_request] (/workspace/skill-platform/node_modules/express/lib/router/layer.js:95:5)
+    at next (/workspace/skill-platform/node_modules/express/lib/router/route.js:149:13)
+    at done (/workspace/skill-platform/node_modules/multer/lib/make-middleware.js:47:7)
+    at indicateDone (/workspace/skill-platform/node_modules/multer/lib/make-middleware.js:51:68)
+    at /workspace/skill-platform/node_modules/multer/lib/make-middleware.js:157:11
+    at WriteStream.<anonymous> (/workspace/skill-platform/node_modules/multer/storage/disk.js:43:9)
+    at WriteStream.emit (node:events:531:35)
+    at finish (node:internal/streams/writable:955:10) {
+  code: 'SQLITE_CONSTRAINT_NOTNULL'
+}
+[32minfo[39m: [object Object] {"timestamp":"2026-05-13T05:47:43.021Z"}
+::ffff:127.0.0.1 - - [13/May/2026:05:47:43 +0000] "POST /api/v1/upload HTTP/1.1" 500 107 "-" "curl/7.88.1"

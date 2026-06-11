@@ -1,0 +1,229 @@
+{
+  "common": {
+    "overview": "Overview",
+    "management": "Management",
+    "dashboard": "Dashboard",
+    "skills": "Skills",
+    "documents": "Documents", 
+    "fileManagement": "File Management",
+    "apiKeys": "API Keys",
+    "systemSettings": "System Settings",
+    "importSkills": "Import Skills",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "search": "Search",
+    "actions": "Actions",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "download": "Download",
+    "upload": "Upload",
+    "preview": "Preview",
+    "history": "History",
+    "sync": "Sync",
+    "refresh": "Refresh",
+    "selectAll": "Select All",
+    "bulkDelete": "Bulk Delete", 
+    "bulkDownload": "Bulk Download",
+    "notes": "Notes",
+    "size": "Size",
+    "modified": "Modified",
+    "filename": "Filename",
+    "type": "Type",
+    "status": "Status",
+    "backHome": "Back to Home",
+    "profile": "Profile",
+    "checkingLoginStatus": "Checking login status..."
+  },
+  "profile": {
+    "title": "User Profile",
+    "loading": "Loading...",
+    "basicInfo": "Basic Information",
+    "username": "Username",
+    "email": "Email",
+    "updateProfile": "Update Profile",
+    "updating": "Updating...",
+    "profileUpdated": "Profile updated successfully",
+    "updateFailed": "Update failed",
+    "changePassword": "Change Password",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "changePasswordBtn": "Change Password",
+    "changing": "Changing...",
+    "passwordChanged": "Password changed successfully",
+    "changeFailed": "Change failed",
+    "passwordMismatch": "Passwords do not match",
+    "networkError": "Network error, please try again"
+  },
+  "reset": {
+    "title": "Reset Password",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "Enter your email",
+    "sendLink": "Send Reset Link",
+    "sending": "Sending...",
+    "linkSent": "Reset link sent to your email",
+    "requestFailed": "Request failed",
+    "newPassword": "New Password",
+    "newPasswordPlaceholder": "Enter new password",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Re-enter new password",
+    "resetPassword": "Reset Password",
+    "resetting": "Resetting...",
+    "resetSuccess": "Password reset successfully, redirecting...",
+    "resetFailed": "Reset failed",
+    "backToLogin": "Back to Login"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "stats": {
+      "totalSkills": "Total Skills",
+      "activeKeys": "Active API Keys",
+      "totalFiles": "Total Files",
+      "storageUsed": "Storage Used"
+    }
+  },
+  "skills": {
+    "title": "Skill Management",
+    "list": {
+      "name": "Name",
+      "version": "Version",
+      "description": "Description",
+      "author": "Author",
+      "tags": "Tags",
+      "size": "Size",
+      "createdAt": "Created At",
+      "actions": "Actions"
+    },
+    "upload": {
+      "title": "Upload Skill Package",
+      "selectFile": "Select ZIP File",
+      "dragDrop": "Drag & drop ZIP file here",
+      "orClick": "or click to select file",
+      "fromUrl": "Import from URL",
+      "urlPlaceholder": "https://example.com/skill.zip",
+      "uploadSuccess": "Skill package uploaded successfully",
+      "uploadError": "Upload failed: {{error}}",
+      "validation": {
+        "noSkillMd": "Skill package must contain SKILL.md file",
+        "invalidVersion": "Invalid version format",
+        "fileTooLarge": "File too large, max 50MB supported"
+      }
+    }
+  },
+  "documents": {
+    "title": "Document Management",
+    "editor": {
+      "markdown": "Markdown Editor",
+      "preview": "Preview",
+      "export": "Export as Markdown File",
+      "history": "Version History", 
+      "save": "Save",
+      "delete": "Delete Document"
+    }
+  },
+  "ftp": {
+    "title": "File Management",
+    "toolbar": {
+      "upload": "Upload",
+      "search": "Search Files",
+      "sync": "Sync Remote Files",
+      "refresh": "Refresh"
+    },
+    "list": {
+      "filename": "Filename",
+      "size": "Size",
+      "modified": "Modified",
+      "actions": "Actions",
+      "empty": "Current directory is empty",
+      "loading": "Loading..."
+    },
+    "bulk": {
+      "selected": "{{count}} selected",
+      "download": "Bulk Download {{count}}",
+      "delete": "Bulk Delete {{count}}"
+    }
+  },
+  "apiKeys": {
+    "title": "API Key Management",
+    "list": {
+      "key": "Key",
+      "description": "Description",
+      "permissions": "Permissions",
+      "active": "Status",
+      "usageCount": "Usage Count",
+      "createdAt": "Created At",
+      "actions": "Actions"
+    },
+    "create": {
+      "title": "Create API Key",
+      "description": "Description",
+      "permissions": "Permissions",
+      "read": "Read",
+      "write": "Write",
+      "delete": "Delete",
+      "admin": "Admin",
+      "createSuccess": "API key created successfully",
+      "apiKeyCopied": "API key copied to clipboard"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Login to SkillHub",
+      "username": "Username",
+      "password": "Password",
+      "rememberMe": "Remember me",
+      "loginButton": "Login",
+      "forgotPassword": "Forgot password?",
+      "noAccount": "Don't have an account? Register now",
+      "loginSuccess": "Login successful",
+      "loginFailed": "Login failed: {{error}}",
+      "invalidCredentials": "Invalid username or password"
+    },
+    "register": {
+      "title": "Create New Account",
+      "username": "Username",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "registerButton": "Register",
+      "haveAccount": "Already have an account? Login now",
+      "registerSuccess": "Registration successful, please login",
+      "registerFailed": "Registration failed: {{error}}",
+      "passwordMismatch": "Passwords do not match",
+      "weakPassword": "Password must be at least 6 characters"
+    }
+  },
+  "errors": {
+    "auth": {
+      "invalidKey": "Invalid API key",
+      "insufficientPermissions": "Insufficient permissions",
+      "sessionExpired": "Session expired, please login again"
+    },
+    "validation": {
+      "required": "{{field}} is required",
+      "invalidFormat": "{{field}} has invalid format"
+    },
+    "file": {
+      "uploadFailed": "File upload failed",
+      "notFound": "File not found",
+      "tooLarge": "File too large"
+    },
+    "general": {
+      "serverError": "Internal server error",
+      "networkError": "Network error, please try again",
+      "notFound": "Requested resource not found"
+    }
+  },
+  "notifications": {
+    "success": "Success",
+    "error": "Error", 
+    "warning": "Warning",
+    "info": "Info"
+  }
+}

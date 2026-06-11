@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户资料 - SkillHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    window.defaultLanguage = 'zh-CN';
+  </script>
+  <style>
+    .profile-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .profile-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 0 auto 1rem;
+    }
+    .profile-section {
+      margin-bottom: 2rem;
+    }
+    .profile-section h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--color-text-primary);
+    }
+    .message {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      display: none;
+    }
+    .message.success {
+      display: block;
+      background: var(--color-success-light);
+      color: var(--color-success);
+    }
+    .message.error {
+      display: block;
+      background: var(--color-danger-light);
+      color: var(--color-danger);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-primary);
+      text-decoration: none;
+      margin-bottom: 1rem;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <div class="profile-container">
+      <a href="/" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span data-i18n="common.backHome">返回首页</span>
+      </a>
+
+      <div class="profile-header">
+        <div class="profile-avatar" id="userAvatar">U</div>
+        <h2 id="username" class="auth-title" data-i18n="profile.loading">加载中...</h2>
+        <p id="userEmail" style="color: var(--color-text-secondary);"></p>
+      </div>
+
+      <div class="profile-section">
+        <h3 data-i18n="profile.basicInfo">基本资料</h3>
+        <form id="profileForm">
+          <div class="form-group">
+            <label class="form-label" data-i18n="profile.username">用户名</label>
+            <input type="text" id="profileUsername" class="input-field" disabled style="width: 100%;">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profileEmail" data-i18n="profile.email">邮箱</label>
+            <input type="email" id="profileEmail" class="input-field" name="email" required style="width: 100%;">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="updateBtn" data-i18n="profile.updateProfile">更新资料</button>
+          </div>
+        </form>
+        <div id="profileMessage" class="message"></div>
+      </div>
+
+      <div class="profile-section">
+        <h3 data-i18n="profile.changePassword">修改密码</h3>
+        <form id="passwordForm">
+          <div class="form-group">
+            <label class="form-label" for="currentPassword" data-i18n="profile.currentPassword">当前密码</label>
+            <input type="password" id="currentPassword" class="input-field" name="current_password" required style="width: 100%;">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newPassword" data-i18n="profile.newPassword">新密码</label>
+            <input type="password" id="newPassword" class="input-field" name="new_password" required style="width: 100%;">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmNewPassword" data-i18n="profile.confirmNewPassword">确认新密码</label>
+            <input type="password" id="confirmNewPassword" class="input-field" required style="width: 100%;">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="changePasswordBtn" data-i18n="profile.changePasswordBtn">修改密码</button>
+          </div>
+        </form>
+        <div id="passwordMessage" class="message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script>
+    let currentUser = null;
+
+    async function loadUserProfile() {
+      try {
+        const response = await fetch('/api/v1/auth/me', {
+          credentials: 'include'
+        });
+
+        if (!response.ok) {
+          window.location.href = '/login';
+          return;
+        }
+
+        const data = await response.json();
+        if (data.success) {
+          currentUser = data.data;
+          document.getElementById('username').textContent = currentUser.username;
+          document.getElementById('userEmail').textContent = currentUser.email;
+          document.getElementById('userAvatar').textContent = currentUser.username.charAt(0).toUpperCase();
+          document.getElementById('profileUsername').value = currentUser.username;
+          document.getElementById('profileEmail').value = currentUser.email;
+        }
+      } catch (error) {
+        console.error('加载用户信息失败:', error);
+      }
+    }
+
+    function showMessage(elementId, text, isError = false) {
+      const el = document.getElementById(elementId);
+      el.textContent = text;
+      el.className = 'message ' + (isError ? 'error' : 'success');
+    }
+
+    // 更新资料
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('updateBtn');
+      btn.disabled = true;
+      btn.textContent = i18n.t('profile.updating');
+
+      try {
+        const response = await fetch('/api/v1/auth/me', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            email: document.getElementById('profileEmail').value
+          })
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          showMessage('profileMessage', i18n.t('profile.profileUpdated'));
+          document.getElementById('userEmail').textContent = data.data.email;
+        } else {
+          showMessage('profileMessage', data.error || i18n.t('profile.updateFailed'), true);
+        }
+      } catch (error) {
+        showMessage('profileMessage', i18n.t('profile.networkError'), true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = i18n.t('profile.updateProfile');
+      }
+    });
+
+    // 修改密码
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmNewPassword').value;
+      
+      if (newPassword !== confirmPassword) {
+        showMessage('passwordMessage', i18n.t('profile.passwordMismatch'), true);
+        return;
+      }
+
+      const btn = document.getElementById('changePasswordBtn');
+      btn.disabled = true;
+      btn.textContent = i18n.t('profile.changing');
+
+      try {
+        const response = await fetch('/api/v1/auth/change-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            current_password: document.getElementById('currentPassword').value,
+            new_password: newPassword
+          })
+        });
+
+        const data = await response.json();
+        
+        if (data.success) {
+          showMessage('passwordMessage', i18n.t('profile.passwordChanged'));
+          document.getElementById('passwordForm').reset();
+        } else {
+          showMessage('passwordMessage', data.error || i18n.t('profile.changeFailed'), true);
+        }
+      } catch (error) {
+        showMessage('passwordMessage', i18n.t('profile.networkError'), true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = i18n.t('profile.changePasswordBtn');
+      }
+    });
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      i18n.init();
+      loadUserProfile();
+    });
+  </script>
+</body>
+</html>

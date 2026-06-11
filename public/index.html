@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillHub - 技能管理中心</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+      // 设置默认语言
+      window.defaultLanguage = 'zh-CN';
+    </script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- 侧边导航 -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span class="brand-text">SkillHub</span>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="section-label" data-i18n="common.overview">概览</div>
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span data-i18n="common.dashboard">仪表板</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label" data-i18n="common.management">管理</div>
+                <a href="#" class="nav-link" data-page="skills">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                    <span data-i18n="common.skills">技能包</span>
+                </a>
+                <a href="#" class="nav-link" data-page="docs">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    <span data-i18n="common.documents">文档</span>
+                </a>
+                <a href="#" class="nav-link" data-page="upload">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span data-i18n="common.importSkills">导入技能</span>
+                </a>
+                <a href="#" class="nav-link" data-page="api-keys">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                    </svg>
+                    <span data-i18n="common.apiKeys">API 密钥</span>
+                </a>
+                <a href="#" class="nav-link" data-page="ftp">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span data-i18n="common.fileManagement">文件管理</span>
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="version-badge">v1.0.0</div>
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-area">
+            <!-- 顶部栏 -->
+            <header class="top-header">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div class="header-left">
+                    <h1 class="page-heading" id="pageTitle">仪表板</h1>
+                    <span class="breadcrumb">首页 / <span id="breadcrumbCurrent">仪表板</span></span>
+                </div>
+                    <div class="header-right">
+                        <div class="search-global">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                            </svg>
+                            <input type="text" id="globalSearch" placeholder="搜索技能... (Ctrl+K)">
+                        </div>
+                        <select id="languageSelect" class="language-select">
+                            <option value="zh-CN">中文</option>
+                            <option value="en">English</option>
+                        </select>
+                        <button class="theme-toggle" id="themeToggle" title="切换主题">
+                            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </button>
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar">A</div>
+                        <span class="user-name">管理员</span>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#" class="dropdown-item" onclick="App.switchPage('system-settings'); return false;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                系统设置
+                            </a>
+                            <a href="#" class="dropdown-item" id="logoutBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                退出登录
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 页面内容 -->
+            <div class="page-content-wrapper">
+                <!-- 仪表板页面 -->
+                <div id="page-dashboard" class="page active">
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div class="stat-label">技能总数</div>
+                                <svg class="stat-icon-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-value" id="statSkills">0</div>
+                            <div class="stat-change positive">
+                                <svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 2L2 6h8L6 2z"/></svg>
+                                活跃技能
+                            </div>
+                        </div>
+
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div class="stat-label">上传次数</div>
+                                <svg class="stat-icon-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                            <div class="stat-value" id="statUploads">0</div>
+                            <div class="stat-change">总上传量</div>
+                        </div>
+
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div class="stat-label">API 密钥</div>
+                                <svg class="stat-icon-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                                </svg>
+                            </div>
+                            <div class="stat-value" id="statKeys">0</div>
+                            <div class="stat-change">已创建密钥</div>
+                        </div>
+
+                        <div class="stat-box">
+                            <div class="stat-header">
+                                <div class="stat-label">下载次数</div>
+                                <svg class="stat-icon-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                            </div>
+                            <div class="stat-value" id="statDownloads">0</div>
+                            <div class="stat-change">总下载量</div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card recent-activity">
+                            <div class="card-header">
+                                <h2 class="card-title">最近活动</h2>
+                                <a href="#" class="card-action" onclick="switchPage('skills')">查看全部</a>
+                            </div>
+                            <div class="card-body">
+                                <div id="recentActivityList" class="activity-list">
+                                    <div class="empty-state-enhanced">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        <h3>暂无活动记录</h3>
+                                        <p>开始上传您的第一个技能包，活动记录将在这里显示</p>
+                                        <button class="btn btn-primary" onclick="switchPage('upload')">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                                            </svg>
+                                            上传技能包
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card quick-actions">
+                            <div class="card-header">
+                                <h2 class="card-title">快捷操作</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="action-buttons">
+                                    <button class="action-btn primary" onclick="switchPage('upload')">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                        上传技能
+                                    </button>
+                                    <button class="action-btn" onclick="switchPage('api-keys')">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                                        </svg>
+                                        管理密钥
+                                    </button>
+                                </div>
+                                <div class="api-info">
+                                    <div class="info-label">默认 API 密钥</div>
+                                    <div class="api-key-display">
+                                        <code id="defaultApiKey">sk_admin_default_key_change_me</code>
+                                        <button class="copy-btn" onclick="copyToClipboard('defaultApiKey')">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 技能包页面 -->
+                <div id="page-skills" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">技能包列表</h2>
+                            <div class="card-actions">
+                                <div class="action-group">
+                                    <button class="btn btn-outline" onclick="toggleSelectAll()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M9 9l6 6m0-6l-6 6"/>
+                                        </svg>
+                                        全选
+                                    </button>
+                                    <button class="btn btn-danger" onclick="deleteSelectedSkills()" id="bulkDeleteBtn" style="display: none;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                        批量删除
+                                    </button>
+                                    <button class="btn btn-primary" onclick="downloadSelectedSkills()" id="bulkDownloadBtn" style="display: none;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                                        </svg>
+                                        批量下载
+                                    </button>
+                                </div>
+                                <div class="filter-group">
+                                    <input type="text" id="skillSearch" class="input-field" placeholder="搜索名称、描述或作者...">
+                                    <button class="btn btn-outline" onclick="filterSkills()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                                        </svg>
+                                        筛选
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body no-padding">
+                            <div id="skillsTable" class="data-table">
+                                <div class="table-header">
+                                    <div class="col col-select">
+                                        <input type="checkbox" id="selectAllCheckbox">
+                                    </div>
+                                    <div class="col col-name">名称</div>
+                                    <div class="col col-version">版本</div>
+                                    <div class="col col-tags">标签</div>
+                                    <div class="col col-date">更新时间</div>
+                                    <div class="col col-actions">操作</div>
+                                </div>
+                                <div id="skillsTableBody" class="table-body">
+                                    <div class="table-loading">
+                                        <div class="spinner"></div>
+                                        <span>加载中...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 文档页面 -->
+                <div id="page-docs" class="page">
+                    <div class="docs-layout">
+                        <div class="docs-sidebar">
+                            <div class="docs-sidebar-header">
+                                <h3>文档列表</h3>
+                                <button class="btn btn-sm btn-primary" onclick="App.createNewDoc()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                                    </svg>
+                                    新建
+                                </button>
+                            </div>
+                            <div id="docsList" class="docs-list">
+                                <div class="table-loading">
+                                    <div class="spinner"></div>
+                                    <span>加载中...</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="docs-editor-container">
+                            <div class="docs-editor-header">
+                                <div class="docs-title-bar">
+                                    <input type="text" id="docTitle" class="input-field docs-title-input" placeholder="文档标题...">
+                                    <span id="docSavedStatus" class="doc-status saved">已保存</span>
+                                    <span id="docAutoSaveStatus" class="autosave-indicator" style="display: none;">
+                                        <span class="spinner-sm"></span>
+                                        自动保存中...
+                                    </span>
+                                </div>
+                                 <div class="docs-actions">
+                                    <div class="collaboration-indicator" id="collaborationIndicator" style="display: none;">
+                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                      </svg>
+                                      <span id="collaboratorCount">0</span> 人正在编辑
+                                    </div>
+                                    <button class="btn btn-outline" onclick="App.exportDocAsMarkdown()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-7-7z"/><polyline points="13 2 13 9 20 9"/>
+                                        </svg>
+                                        导出MD
+                                    </button>
+                                    <button class="btn btn-outline" onclick="App.copyDirectLink()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                                        </svg>
+                                        直链
+                                    </button>
+                                    <button class="btn btn-outline docs-version-btn" onclick="showDocVersions()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                        </svg>
+                                        历史
+                                    </button>
+                                    <button class="btn btn-outline" onclick="App.toggleDocPreview()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                        预览
+                                    </button>
+                                    <button class="btn btn-primary" onclick="App.saveCurrentDoc()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+                                        </svg>
+                                        保存
+                                    </button>
+                                    <button class="btn btn-outline btn-danger" onclick="App.deleteCurrentDoc()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="docs-editor-body" id="docsEditorBody">
+                                <div class="docs-editor-pane" id="docsEditorPane">
+                                    <textarea id="docEditor" class="doc-textarea" placeholder="在此输入 Markdown 内容..."></textarea>
+                                </div>
+                                <div class="docs-preview-pane hidden" id="docsPreviewPane">
+                                    <div id="docPreview" class="markdown-preview"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 上传页面 -->
+                <div id="page-upload" class="page">
+                    <div class="upload-layout">
+                        <div class="card upload-card">
+                            <div class="card-header">
+                                <h2 class="card-title">上传 ZIP 文件</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="drop-zone" id="dropZone">
+                                    <div class="drop-content">
+                                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                        <p class="drop-title">拖放 ZIP 文件到此处</p>
+                                        <p class="drop-subtitle">或点击选择文件</p>
+                                        <input type="file" id="fileInput" accept=".zip" hidden>
+                                    </div>
+                                </div>
+                                <div class="upload-progress hidden" id="uploadProgress">
+                                    <div class="progress-header">
+                                        <span class="progress-label">上传中...</span>
+                                        <span class="progress-percent" id="progressPercent">0%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progressFill"></div>
+                                    </div>
+                                </div>
+                                <div class="upload-info">
+                                    <div class="info-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                                        </svg>
+                                        <span>支持 .zip 格式，最大 50MB</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                        </svg>
+                                        <span>ZIP 内必须包含 SKILL.md 文件</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card url-card">
+                            <div class="card-header">
+                                <h2 class="card-title">从 URL 导入</h2>
+                            </div>
+                            <div class="card-body">
+                                <form id="urlImportForm" class="import-form">
+                                    <div class="form-group">
+                                        <label class="form-label">ZIP 文件地址</label>
+                                        <div class="input-group">
+                                            <input type="url" id="skillUrl" class="input-field" placeholder="https://example.com/skill.zip" required>
+                                            <button type="submit" class="btn btn-primary">导入</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                <div class="upload-info">
+                                    <div class="info-item">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                                        </svg>
+                                        <span>确保 URL 可直接访问 ZIP 文件</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="uploadResult" class="result-card hidden">
+                        <div class="result-content">
+                            <svg class="result-icon success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <div class="result-info">
+                                <h3 class="result-title" id="resultTitle">上传成功</h3>
+                                <p class="result-message" id="resultMessage">技能包已成功导入</p>
+                            </div>
+                            <button class="btn btn-outline" onclick="switchPage('skills')">查看技能</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API密钥页面 -->
+                <div id="page-api-keys" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">API 密钥管理</h2>
+                            <button class="btn btn-primary" onclick="openCreateKeyModal()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                创建密钥
+                            </button>
+                        </div>
+                        <div class="card-body no-padding">
+                            <div id="apiKeysTable" class="data-table">
+                                <div class="table-header">
+                                    <div class="col col-description">描述</div>
+                                    <div class="col col-permissions">权限</div>
+                                    <div class="col col-status">状态</div>
+                                    <div class="col col-usage">使用次数</div>
+                                    <div class="col col-actions">操作</div>
+                                </div>
+                                <div id="apiKeysTableBody" class="table-body">
+                                    <div class="table-loading">
+                                        <div class="spinner"></div>
+                                        <span>加载中...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FTP文件管理页面 -->
+                <div id="page-ftp" class="page">
+                    <div class="ftp-page">
+                        <!-- 页面头部 -->
+                        <div class="ftp-header">
+                            <div class="ftp-header-left">
+                                <h2 class="ftp-title" data-i18n="ftp.title">文件管理</h2>
+                                <span class="ftp-badge" id="ftpFileCount">0 个文件</span>
+                            </div>
+                            <div class="ftp-header-right">
+                                <button class="btn btn-outline btn-icon" onclick="App.refreshFtpList()" title="刷新" data-i18n-title="ftp.toolbar.refresh">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 面包屑导航 -->
+                        <div class="ftp-breadcrumb" id="ftpBreadcrumb">
+                            <a href="#" class="breadcrumb-item" onclick="App.loadFtpFiles('/'); return false;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                                根目录
+                            </a>
+                        </div>
+
+                        <!-- 工具栏 -->
+                        <div class="ftp-toolbar-v2">
+                            <div class="toolbar-actions">
+                                <button class="btn btn-primary btn-upload" onclick="document.getElementById('ftpFileInput').click()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    <span data-i18n="ftp.toolbar.upload">上传文件</span>
+                                </button>
+                                <input type="file" id="ftpFileInput" hidden multiple onchange="App.uploadFtpFiles(this.files)">
+                            </div>
+                            <div class="toolbar-search">
+                                <div class="search-input-wrapper">
+                                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    <input type="text" id="ftpSearch" class="search-input" placeholder="搜索文件名..." data-i18n-placeholder="ftp.toolbar.search" oninput="App.filterFtpFiles()">
+                                </div>
+                                <div class="view-toggle">
+                                    <button class="view-btn active" id="viewListBtn" onclick="App.setFtpViewMode('list')" title="列表视图">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                                    </button>
+                                    <button class="view-btn" id="viewGridBtn" onclick="App.setFtpViewMode('grid')" title="网格视图">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 批量操作栏 -->
+                        <div class="ftp-bulk-bar hidden" id="ftpBulkBar">
+                            <div class="bulk-info">
+                                <input type="checkbox" id="ftpSelectAllBulk" onchange="App.toggleFtpSelectAll(this.checked)">
+                                <span class="bulk-count"><span id="ftpSelectedCount">0</span> 个已选择</span>
+                            </div>
+                            <div class="bulk-actions">
+                                <button class="btn btn-sm btn-outline" onclick="App.downloadSelectedFtpFiles()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    批量下载
+                                </button>
+                                <button class="btn btn-sm btn-danger" onclick="App.deleteSelectedFtpFiles()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                    批量删除
+                                </button>
+                                <button class="btn btn-sm btn-ghost" onclick="App.clearFtpSelection()">取消选择</button>
+                            </div>
+                        </div>
+
+                        <!-- 文件列表 - 列表模式 -->
+                        <div class="ftp-file-container" id="ftpFileList">
+                            <div class="table-loading">
+                                <div class="spinner"></div>
+                                <span>加载中...</span>
+                            </div>
+                        </div>
+
+                        <!-- 空状态 -->
+                        <div class="ftp-empty hidden" id="ftpEmptyState">
+                            <div class="empty-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 11 15 14"/></svg>
+                            </div>
+                            <h3 class="empty-title">当前目录为空</h3>
+                            <p class="empty-desc">上传文件开始管理您的资源</p>
+                            <button class="btn btn-primary" onclick="document.getElementById('ftpFileInput').click()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                上传文件
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">创建 API 密钥</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- 通知容器 -->
+    <div id="notifications" class="notification-container"></div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

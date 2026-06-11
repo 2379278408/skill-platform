@@ -1,0 +1,623 @@
+{
+  "passed": 61,
+  "failed": 28,
+  "errors": [
+    {
+      "section": "2. 首页仪表板",
+      "name": "用户头像",
+      "detail": ""
+    },
+    {
+      "section": "3. 技能包管理",
+      "name": "技能列表容器",
+      "detail": ""
+    },
+    {
+      "section": "3. 技能包管理",
+      "name": "过滤控件",
+      "detail": ""
+    },
+    {
+      "section": "3. 技能包管理",
+      "name": "技能项加载",
+      "detail": "count: 0"
+    },
+    {
+      "section": "4. 文档管理",
+      "name": "新建文档按钮",
+      "detail": ""
+    },
+    {
+      "section": "4. 文档管理",
+      "name": "保存按钮",
+      "detail": ""
+    },
+    {
+      "section": "5. 文件管理 (FTP)",
+      "name": "文件列表容器",
+      "detail": ""
+    },
+    {
+      "section": "6. API 密钥管理",
+      "name": "创建密钥按钮",
+      "detail": ""
+    },
+    {
+      "section": "6. API 密钥管理",
+      "name": "密钥列表容器",
+      "detail": ""
+    },
+    {
+      "section": "7. 系统设置",
+      "name": "页面标题",
+      "detail": "title: "
+    },
+    {
+      "section": "7. 系统设置",
+      "name": "设置表单",
+      "detail": ""
+    },
+    {
+      "section": "7. 系统设置",
+      "name": "用户头像",
+      "detail": ""
+    },
+    {
+      "section": "7. 系统设置",
+      "name": "语言选择器",
+      "detail": ""
+    },
+    {
+      "section": "7. 系统设置",
+      "name": "主题切换",
+      "detail": ""
+    },
+    {
+      "section": "7. 系统设置",
+      "name": "退出按钮",
+      "detail": ""
+    },
+    {
+      "section": "7. 系统设置",
+      "name": "侧边栏导航",
+      "detail": "count: 0"
+    },
+    {
+      "section": "7. 系统设置",
+      "name": "设置项加载",
+      "detail": ""
+    },
+    {
+      "section": "8. 个人资料页",
+      "name": "页面加载",
+      "detail": "title: "
+    },
+    {
+      "section": "8. 个人资料页",
+      "name": "资料表单",
+      "detail": ""
+    },
+    {
+      "section": "8. 个人资料页",
+      "name": "用户名显示",
+      "detail": ""
+    },
+    {
+      "section": "8. 个人资料页",
+      "name": "邮箱输入",
+      "detail": ""
+    },
+    {
+      "section": "8. 个人资料页",
+      "name": "保存按钮",
+      "detail": ""
+    },
+    {
+      "section": "9. 响应式布局",
+      "name": "统计卡片换行",
+      "detail": ""
+    },
+    {
+      "section": "12. 用户下拉菜单",
+      "name": "下拉菜单展开",
+      "detail": ""
+    },
+    {
+      "section": "12. 用户下拉菜单",
+      "name": "个人资料链接",
+      "detail": ""
+    },
+    {
+      "section": "12. 用户下拉菜单",
+      "name": "系统设置链接",
+      "detail": ""
+    },
+    {
+      "section": "12. 用户下拉菜单",
+      "name": "退出登录链接",
+      "detail": ""
+    },
+    {
+      "section": "13. 主题切换",
+      "name": "主题切换",
+      "detail": "new: light"
+    }
+  ],
+  "sections": {
+    "1. 登录页面": [
+      {
+        "name": "页面加载",
+        "passed": true,
+        "detail": "title: 登录 - SkillHub"
+      },
+      {
+        "name": "用户名输入框",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "密码输入框",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "登录按钮",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "注册链接",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "登录成功跳转",
+        "passed": true,
+        "detail": "redirect: http://localhost:3000/"
+      },
+      {
+        "name": "登录后用户菜单",
+        "passed": true,
+        "detail": ""
+      }
+    ],
+    "2. 首页仪表板": [
+      {
+        "name": "统计卡片加载",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "侧边栏存在",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "顶部栏存在",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "用户头像",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "语言选择器",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "主题切换按钮",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "全局搜索框",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "导航链接数量",
+        "passed": true,
+        "detail": "count: 6"
+      }
+    ],
+    "3. 技能包管理": [
+      {
+        "name": "页面标题",
+        "passed": true,
+        "detail": "title: 技能包"
+      },
+      {
+        "name": "技能列表容器",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "技能搜索框",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "过滤控件",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "批量操作栏",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "技能项加载",
+        "passed": false,
+        "detail": "count: 0"
+      },
+      {
+        "name": "全选复选框",
+        "passed": true,
+        "detail": ""
+      }
+    ],
+    "4. 文档管理": [
+      {
+        "name": "页面标题",
+        "passed": true,
+        "detail": "title: 文档"
+      },
+      {
+        "name": "文档列表容器",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "新建文档按钮",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "文档编辑器",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "标题输入框",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "保存按钮",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "文档项加载",
+        "passed": true,
+        "detail": "count: 2"
+      },
+      {
+        "name": "保存状态指示器",
+        "passed": true,
+        "detail": ""
+      }
+    ],
+    "5. 文件管理 (FTP)": [
+      {
+        "name": "页面标题",
+        "passed": true,
+        "detail": "title: 文件管理"
+      },
+      {
+        "name": "FTP 头部",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "面包屑导航",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "工具栏",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "上传按钮",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "刷新按钮",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "FTP 搜索框",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "文件列表容器",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "文件项加载",
+        "passed": true,
+        "detail": "count: 7"
+      },
+      {
+        "name": "列表表头",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "全选复选框",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "批量操作栏",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "视图切换按钮",
+        "passed": true,
+        "detail": ""
+      }
+    ],
+    "6. API 密钥管理": [
+      {
+        "name": "页面标题",
+        "passed": true,
+        "detail": "title: API 密钥"
+      },
+      {
+        "name": "创建密钥按钮",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "密钥列表容器",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "密钥项加载",
+        "passed": true,
+        "detail": "count: 0"
+      }
+    ],
+    "7. 系统设置": [
+      {
+        "name": "页面标题",
+        "passed": false,
+        "detail": "title: "
+      },
+      {
+        "name": "设置表单",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "用户头像",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "语言选择器",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "主题切换",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "退出按钮",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "侧边栏导航",
+        "passed": false,
+        "detail": "count: 0"
+      },
+      {
+        "name": "设置项加载",
+        "passed": false,
+        "detail": ""
+      }
+    ],
+    "8. 个人资料页": [
+      {
+        "name": "页面加载",
+        "passed": false,
+        "detail": "title: "
+      },
+      {
+        "name": "资料表单",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "用户名显示",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "邮箱输入",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "保存按钮",
+        "passed": false,
+        "detail": ""
+      }
+    ],
+    "9. 响应式布局": [
+      {
+        "name": "移动端侧边栏切换",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "侧边栏展开",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "统计卡片换行",
+        "passed": false,
+        "detail": ""
+      }
+    ],
+    "10. 通知系统": [
+      {
+        "name": "通知容器存在",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "通知触发",
+        "passed": true,
+        "detail": ""
+      }
+    ],
+    "11. 全局导航": [
+      {
+        "name": "仪表板导航链接",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "仪表板页面切换",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "技能包导航链接",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "技能包页面切换",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "文档导航链接",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "文档页面切换",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "文件管理导航链接",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "文件管理页面切换",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "API 密钥导航链接",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "API 密钥页面切换",
+        "passed": true,
+        "detail": ""
+      }
+    ],
+    "12. 用户下拉菜单": [
+      {
+        "name": "用户菜单按钮",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "下拉菜单展开",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "个人资料链接",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "系统设置链接",
+        "passed": false,
+        "detail": ""
+      },
+      {
+        "name": "退出登录链接",
+        "passed": false,
+        "detail": ""
+      }
+    ],
+    "13. 主题切换": [
+      {
+        "name": "初始主题",
+        "passed": true,
+        "detail": "theme: light"
+      },
+      {
+        "name": "主题切换",
+        "passed": false,
+        "detail": "new: light"
+      },
+      {
+        "name": "主题恢复",
+        "passed": true,
+        "detail": "theme: light"
+      }
+    ],
+    "14. 语言切换": [
+      {
+        "name": "初始语言",
+        "passed": true,
+        "detail": "lang: zh-CN"
+      },
+      {
+        "name": "切换到英文",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "切换回中文",
+        "passed": true,
+        "detail": ""
+      }
+    ],
+    "15. 键盘快捷键": [
+      {
+        "name": "Ctrl+K 聚焦搜索",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "FTP Ctrl+A 全选",
+        "passed": true,
+        "detail": "selected: 7"
+      },
+      {
+        "name": "FTP Esc 清除选择",
+        "passed": true,
+        "detail": "remaining: 0"
+      }
+    ]
+  }
+}

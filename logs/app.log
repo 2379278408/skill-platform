@@ -1,0 +1,18 @@
+数据库初始化成功
+技能平台服务已启动
+访问地址: http://localhost:3000
+API文档: http://localhost:3000/api/v1
+管理后台: http://localhost:3000/admin
+::ffff:127.0.0.1 - - [11/May/2026:01:57:53 +0000] "GET /health HTTP/1.1" 200 72 "-" "curl/7.88.1"
+::ffff:127.0.0.1 - - [11/May/2026:01:57:58 +0000] "GET /api/v1/skills HTTP/1.1" 200 74 "-" "curl/7.88.1"
+27.18.83.22 - - [11/May/2026:01:58:20 +0000] "GET / HTTP/1.1" 304 - "https://monkeycode-ai.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+27.18.83.22 - - [11/May/2026:01:58:20 +0000] "GET /css/style.css HTTP/1.1" 304 - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+27.18.83.22 - - [11/May/2026:01:58:20 +0000] "GET /js/main.js HTTP/1.1" 304 - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+27.18.83.22 - - [11/May/2026:01:58:20 +0000] "GET /api/v1/keys HTTP/1.1" 200 295 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+27.18.83.22 - - [11/May/2026:01:58:20 +0000] "GET /api/v1/skills HTTP/1.1" 200 74 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+27.18.83.22 - - [11/May/2026:01:58:58 +0000] "GET /api/v1/keys HTTP/1.1" 200 295 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+27.18.83.22 - - [11/May/2026:01:59:06 +0000] "GET /api/v1/skills HTTP/1.1" 304 - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+27.18.83.22 - - [11/May/2026:01:59:07 +0000] "GET /api/v1/keys HTTP/1.1" 200 295 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+27.18.83.22 - - [11/May/2026:01:59:07 +0000] "GET /api/v1/skills HTTP/1.1" 304 - "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+正在关闭服务...
+{"level":"info","message":"测试应用日志写入","timestamp":"2026-05-13T02:41:55.517Z"}

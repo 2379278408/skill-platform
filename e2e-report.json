@@ -1,0 +1,295 @@
+{
+  "passed": 52,
+  "failed": 0,
+  "errors": [],
+  "sections": {
+    "1. 健康检查": [
+      {
+        "name": "HTTP 状态码 200",
+        "passed": true,
+        "detail": "got 200"
+      },
+      {
+        "name": "状态 ok",
+        "passed": true,
+        "detail": "got ok"
+      },
+      {
+        "name": "数据库 ok",
+        "passed": true,
+        "detail": "got ok"
+      }
+    ],
+    "2. 登录页面": [
+      {
+        "name": "页面加载",
+        "passed": true,
+        "detail": "status 200"
+      },
+      {
+        "name": "页面标题",
+        "passed": true,
+        "detail": "got \"登录 - SkillHub\""
+      },
+      {
+        "name": "用户名输入框",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "密码输入框",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "登录按钮",
+        "passed": true,
+        "detail": ""
+      }
+    ],
+    "3. 注册页面": [
+      {
+        "name": "页面加载",
+        "passed": true,
+        "detail": "status 200"
+      },
+      {
+        "name": "页面标题",
+        "passed": true,
+        "detail": "got \"注册 - SkillHub\""
+      }
+    ],
+    "4. API 认证": [
+      {
+        "name": "无认证拒绝访问",
+        "passed": true,
+        "detail": "status 401"
+      },
+      {
+        "name": "API Key 认证成功",
+        "passed": true,
+        "detail": "got {\"success\":true,\"data\":[{\"id\":15,\"name\":\"bbduck\",\"version\":\"0.3.0\",\"author\":\"Hermes Agent\",\"descript"
+      }
+    ],
+    "5. 技能管理": [
+      {
+        "name": "技能列表获取",
+        "passed": true,
+        "detail": "total: 3"
+      },
+      {
+        "name": "分页信息",
+        "passed": true,
+        "detail": "{\"limit\":100,\"offset\":0}"
+      },
+      {
+        "name": "按名称搜索",
+        "passed": true,
+        "detail": "results: 2"
+      },
+      {
+        "name": "按标签过滤",
+        "passed": true,
+        "detail": "results: 3"
+      },
+      {
+        "name": "按作者过滤",
+        "passed": true,
+        "detail": "results: 2"
+      },
+      {
+        "name": "按名称升序排序",
+        "passed": true,
+        "detail": "count: 3"
+      },
+      {
+        "name": "技能详情获取",
+        "passed": true,
+        "detail": "id: 15"
+      },
+      {
+        "name": "版本列表",
+        "passed": true,
+        "detail": "versions: 2"
+      },
+      {
+        "name": "最新版本",
+        "passed": true,
+        "detail": "version: 0.3.0"
+      }
+    ],
+    "6. 批量管理": [
+      {
+        "name": "批量禁用",
+        "passed": true,
+        "detail": "{\"success\":[15],\"failed\":[]}"
+      },
+      {
+        "name": "批量启用",
+        "passed": true,
+        "detail": "{\"success\":[15],\"failed\":[]}"
+      },
+      {
+        "name": "批量标签更新",
+        "passed": true,
+        "detail": "{\"success\":[15],\"failed\":[]}"
+      },
+      {
+        "name": "批量下载",
+        "passed": true,
+        "detail": "type: application/zip, size: 4364"
+      }
+    ],
+    "7. 技能更新": [
+      {
+        "name": "更新技能",
+        "passed": true,
+        "detail": "技能包更新成功"
+      },
+      {
+        "name": "验证更新",
+        "passed": true,
+        "detail": "notes: E2E 测试更新"
+      }
+    ],
+    "8. FTP 文件服务": [
+      {
+        "name": "文件列表",
+        "passed": true,
+        "detail": "files: 7"
+      },
+      {
+        "name": "文件上传",
+        "passed": true,
+        "detail": "e2e-test-1778942175438.txt"
+      },
+      {
+        "name": "文件预览",
+        "passed": true,
+        "detail": "has content: true"
+      },
+      {
+        "name": "文件下载",
+        "passed": true,
+        "detail": "content: E2E test content 1778942175437"
+      },
+      {
+        "name": "更新备注",
+        "passed": true,
+        "detail": "文件备注更新成功"
+      },
+      {
+        "name": "批量删除",
+        "passed": true,
+        "detail": "deleted: 1"
+      },
+      {
+        "name": "验证删除",
+        "passed": true,
+        "detail": "exists: false"
+      }
+    ],
+    "9. API Key 管理": [
+      {
+        "name": "密钥列表",
+        "passed": true,
+        "detail": "keys: 24"
+      },
+      {
+        "name": "创建密钥",
+        "passed": true,
+        "detail": "id: 25"
+      },
+      {
+        "name": "新密钥可用",
+        "passed": true,
+        "detail": "skills: 3"
+      }
+    ],
+    "10. 文档管理": [
+      {
+        "name": "文档列表",
+        "passed": true,
+        "detail": "docs: 2"
+      }
+    ],
+    "11. 系统设置": [
+      {
+        "name": "管理员访问",
+        "passed": true,
+        "detail": "settings found"
+      },
+      {
+        "name": "非管理员拒绝",
+        "passed": true,
+        "detail": "error: 需要管理员权限"
+      }
+    ],
+    "12. 静态页面": [
+      {
+        "name": "首页 (HTTP 304)",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "登录页 (HTTP 304)",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "注册页 (HTTP 304)",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "个人资料页 (HTTP 304)",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "API 文档 (HTTP 200)",
+        "passed": true,
+        "detail": "ok"
+      }
+    ],
+    "13. 错误处理": [
+      {
+        "name": "404 资源 (认证)",
+        "passed": true,
+        "detail": "status: 404, error: RESOURCE_NOT_FOUND"
+      },
+      {
+        "name": "无效 API Key",
+        "passed": true,
+        "detail": "error: AUTH_INVALID"
+      },
+      {
+        "name": "缺少认证",
+        "passed": true,
+        "detail": "status: 401"
+      }
+    ],
+    "14. 安全响应头": [
+      {
+        "name": "X-Content-Type-Options",
+        "passed": true,
+        "detail": "got: nosniff"
+      },
+      {
+        "name": "X-Frame-Options",
+        "passed": true,
+        "detail": "got: SAMEORIGIN"
+      },
+      {
+        "name": "Strict-Transport-Security",
+        "passed": true,
+        "detail": "got: max-age=15552000; includeSubDo"
+      },
+      {
+        "name": "X-XSS-Protection",
+        "passed": true,
+        "detail": "got: 0"
+      }
+    ]
+  }
+}
